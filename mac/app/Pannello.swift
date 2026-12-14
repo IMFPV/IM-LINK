@@ -88,7 +88,7 @@ final class Pannello: NSObject {
         hdmiSorgente.addItems(withTitles: ["Output (clean, as set here)", "Raw video (lowest delay)"])
         sorgente.addItems(withTitles: ["DJI liveview (~10 Mbit/s)", "IM-TAP stream (up to 60 Mbit/s)"])
         indirizzo.placeholderString = "127.0.0.1:5901"; indirizzo.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
-        indirizzo.toolTip = "IM-TAP stream address. 127.0.0.1:5901 = goggles on the cable through adb (the app runs adb forward by itself)."
+        indirizzo.toolTip = "IM-TAP stream address: leave the default."
         intensita.minValue = 0; intensita.maxValue = 1
         campo.minValue = 120; campo.maxValue = 175
         zoom.minValue = 1; zoom.maxValue = 2
@@ -199,7 +199,7 @@ final class Pannello: NSObject {
             nota("Fly with Raw video: it has the lowest delay. Output is what OBS, recording and replay get."),
             linea(),
             sezione("Video source"), riga("Video from", sorgente), riga("Address", indirizzo),
-            nota("IM-TAP: needs goggles running IM-TAP. On the cable keep 127.0.0.1:5901 (adb). On the goggles' Wi-Fi use 192.168.2.1:5901."),
+            nota("IM-TAP: native video, for goggles with the IM-TAP mod. Without it, choose DJI liveview."),
             linea(),
             sezione("Recording and replay"), riga("R records", registra), replay,
             linea(),
