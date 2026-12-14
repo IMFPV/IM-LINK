@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-111111" alt="Apple Silicon">
   <img src="https://img.shields.io/badge/price-free-fed401?labelColor=111111" alt="Free">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fed401?labelColor=111111" alt="MIT license"></a>
-  <a href="https://www.instagram.com/imfpv/"><img src="https://img.shields.io/badge/by-IMFPV-fed401?logo=instagram&logoColor=white&labelColor=111111" alt="by IMFPV"></a>
+  <a href="https://www.instagram.com/_ivanmole_/"><img src="https://img.shields.io/badge/by-IMFPV-fed401?logo=instagram&logoColor=white&labelColor=111111" alt="by IMFPV"></a>
 </p>
 
 ![IM-LINK Mac with the live view of a DJI Goggles 3](docs/cover.png)
