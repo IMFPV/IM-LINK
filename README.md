@@ -1,21 +1,45 @@
-![IM-LINK](docs/cover.png)
+<p align="center">
+  <img src="docs/img/icon.png" width="120" alt="IM-LINK icon">
+</p>
 
-# IM-LINK
+<h1 align="center">IM-LINK</h1>
 
-**Live video from DJI Goggles 3 on your computer.** Over the goggles' Wi-Fi or a USB-C cable.
-Watch, record, replay, stream and send it to OBS or a TV, all from one app.
+<p align="center">
+  <b>Live video from DJI Goggles 3 on your computer.</b><br>
+  Wi-Fi or USB-C · record · 30 s replay · OBS · live streaming · HDMI
+</p>
 
-Free · open source (MIT) · by **IMFPV** · Instagram @imfpv
+<p align="center">
+  <a href="../../releases/download/mac-v0.12/IM-LINK-Mac-0.12.dmg"><img src="https://img.shields.io/badge/Download%20for%20Mac-v0.12-fed401?style=for-the-badge&logo=apple&logoColor=white&labelColor=111111" alt="Download for Mac"></a>
+</p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-111111" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/price-free-fed401?labelColor=111111" alt="Free">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fed401?labelColor=111111" alt="MIT license"></a>
+  <a href="https://www.instagram.com/imfpv/"><img src="https://img.shields.io/badge/by-IMFPV-fed401?logo=instagram&logoColor=white&labelColor=111111" alt="by IMFPV"></a>
+</p>
+
+![IM-LINK Mac with the live view of a DJI Goggles 3](docs/cover.png)
+
+<table>
+  <tr>
+    <td><img src="docs/img/slide-02.jpg" alt="Connect"></td>
+    <td><img src="docs/img/slide-03.jpg" alt="IM-TAP"></td>
+    <td><img src="docs/img/slide-04.jpg" alt="Record and replay"></td>
+    <td><img src="docs/img/slide-06.jpg" alt="Look and logo"></td>
+    <td><img src="docs/img/slide-07.jpg" alt="Live, OBS, TV"></td>
+  </tr>
+</table>
 
 ## Download
 
 | | Version | Download | Needs |
 |---|---|---|---|
-| **IM-LINK Mac** | 0.12 | [**IM-LINK-Mac-0.12.dmg**](../../releases/download/mac-v0.12/IM-LINK-Mac-0.12.dmg) | macOS 14+, Apple Silicon (M1 or later) |
-| IM-LINK Win | — | coming soon | Windows |
-| IM-LINK Linux | — | coming soon | Linux |
+| 🍎 **IM-LINK Mac** | 0.12 | [**IM-LINK-Mac-0.12.dmg**](../../releases/download/mac-v0.12/IM-LINK-Mac-0.12.dmg) | macOS 14+, Apple Silicon (M1 or later) |
+| 🪟 IM-LINK Win | — | coming soon | Windows |
+| 🐧 IM-LINK Linux | — | coming soon | Linux |
 
 All versions: [Releases](../../releases).
 
@@ -55,7 +79,11 @@ Turn on the goggles and the drone, close DJI Fly on your phone, then pick one:
 
 Open IM-LINK Mac: the video starts by itself.
 
+<p align="center"><img src="docs/img/connect-cable.png" width="560" alt="Goggles connected to the Mac with a USB-C cable"></p>
+
 ## Features
+
+<img src="docs/img/panel.png" width="230" align="right" alt="IM-LINK Mac side panel">
 
 - **R** records, **S** saves the last 30 seconds (replay). Files go to *Movies › IM-LINK Mac*.
 - **Stabilization**: Instant (no added delay) or Smooth.
@@ -67,6 +95,8 @@ Open IM-LINK Mac: the video starts by itself.
 - **OBS** through Syphon (add a *Syphon Client* source).
 - **HDMI / second screen** in clean full screen.
 - About **6 ms** from the network to the screen on the Mac.
+
+<br clear="right">
 
 ## Video quality
 
