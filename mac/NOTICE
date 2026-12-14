@@ -1,0 +1,43 @@
+IM-LINK Mac — third-party software and references
+==================================================
+
+IM-LINK Mac by IMFPV (Ivan Molè). The IM-LINK Mac code is released under the
+MIT License (see LICENSE). The parts below belong to their authors and keep
+their own licenses.
+
+FFmpeg 8.1.1 (libavcodec, libavutil) — https://ffmpeg.org
+  H.264 and H.265 (HEVC) decoding. License: LGPL 2.1 or later.
+  Built by mac/app/costruisci.sh from the official source ffmpeg-8.1.1.tar.xz
+  (SHA-256 b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3)
+  with only the H.264 and HEVC decoders and parsers, no GPL parts, no changes
+  to the FFmpeg code. The two libraries are separate files inside
+  IM-LINK Mac.app/Contents/Frameworks (dynamic linking), so they can be
+  replaced. License text: IM-LINK Mac.app/Contents/Resources/FFmpeg-LGPL.txt.
+  The exact source archive is published next to each IM-LINK Mac release;
+  configure options are in mac/app/costruisci.sh.
+
+Syphon Framework — https://github.com/Syphon/Syphon-Framework
+  Video output to OBS and other apps. License: BSD 3-Clause.
+  Commit f4761677a45b8034a3c2069ec0f3d2553da81fba, built into the app
+  without changes. License text: IM-LINK Mac.app/Contents/Resources/Syphon-License.txt.
+
+DJI Goggles Bridge by Baptiste Hutteau and contributors
+  https://github.com/Evols/dji-goggles-bridge
+  License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Used as a reference for the USB-C cable input of DJI Goggles 3
+  (mac/app/usb.m, mac/app/rete.c): USB id 2ca3:0020, RNDIS network adapter
+  driven by the app, addresses 192.168.60.1/.2, ports 12346/9003, RNDIS
+  keepalive every 3 s. No files copied: the code was rewritten in
+  C/Objective-C from their description (PROTOCOL.md, src/rndis.py) and the
+  standard RNDIS, Ethernet, ARP, IPv4 and UDP formats. Changes: IOUSBHost
+  transport instead of libusb; the goggles' UDP protocol is unchanged.
+
+dji_protocol by Samuel Sadok — https://github.com/samuelsadok/dji_protocol
+  Documentation of the DJI Wi-Fi UDP protocol (udp_protocol.md), used as a
+  reference for the Wi-Fi input (mac/app/Ricevitore.swift). No code copied:
+  the bytes come from our own capture of a DJI Fly session.
+
+Trademarks
+  DJI and DJI Goggles are trademarks of SZ DJI Technology Co., Ltd.
+  IM-LINK is an independent project, not made, endorsed or affiliated with DJI.
+  IM-LINK Mac works only on the Mac and changes nothing on the goggles or the drone.

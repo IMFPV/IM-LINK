@@ -1,0 +1,8 @@
+.DS_Store
+# build output
+mac/IM-LINK Mac.app
+mac/*.dmg
+mac/terzi/ffmpeg-h264/
+mac/terzi/ffmpeg-src/ffmpeg-*/
+mac/terzi/ffmpeg-src/*.tar.xz*
+docs/manuale/manuale.html
