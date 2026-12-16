@@ -66,7 +66,7 @@ All versions: [Releases](../../releases).
    Needed once, and again after installing a new version.
 3. If macOS asks for access to the **local network**, click **Allow**.
 
-Manual (English + Italian): inside the `.dmg` and in [docs/manuale](docs/manuale/IM-LINK-Mac-Manuale.pdf).
+Manual (English, then Italian): inside the `.dmg` and in [docs/manuale](docs/manuale/IM-LINK-Mac-Manuale.pdf).
 
 ### 🪟 Windows
 

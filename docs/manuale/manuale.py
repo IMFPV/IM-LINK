@@ -1,4 +1,4 @@
-# Genera manuale.html (italiano + inglese). Testi: (it, en). PDF: vedi crea.sh
+# Genera manuale.html (inglese + italiano). Testi: (it, en). PDF: vedi crea.sh
 VERS="0.13"
 def build(k):
     L=lambda it,en:(it,en)[k]
@@ -116,8 +116,8 @@ h3{margin:0 0 1mm;font-size:11.5pt}p{margin:0 0 2mm}.p{color:#555;font-size:9.5p
 .nota{background:#fff6cf;border-left:1.2mm solid #fed401;padding:2.5mm 4mm;margin-top:3mm;break-inside:avoid}.due{display:grid;grid-template-columns:1fr 1fr;gap:5mm;break-inside:avoid}.b{border:.3mm solid #d6d6d8;border-radius:2mm;padding:3.5mm}
 .pan{display:grid;grid-template-columns:70mm 1fr;gap:7mm;break-inside:avoid}.img img{width:100%;border-radius:2mm;display:block}dl{margin:0}dt{font-weight:700}dd{margin:0 0 2.2mm}
 table{width:100%;border-collapse:collapse;break-inside:avoid}th{background:#111;color:#fff;text-align:left;padding:1.6mm 3mm}td{border-bottom:.3mm solid #ddd;padding:1.6mm 3mm;vertical-align:top}td:first-child{font-weight:600;width:32%}code{font:9pt Menlo,monospace;background:#f1f1f1;border-radius:1mm;padding:.5mm 1.5mm;word-break:break-all}kbd{font:600 9pt "Helvetica Neue",Helvetica,sans-serif;background:#eee;border:.3mm solid #bbb;border-radius:1mm;padding:0 1.5mm}'''
-cop='''<div class="cop"><img class="l" src="logo.jpg"><h1><b>IM-LINK</b> Mac</h1><p>Manuale d’uso · User manual</p><p>VERSXX</p><div class="d"><a href="#it">Italiano</a><a href="#en">English</a></div><div class="w">Progetto indipendente, non affiliato a DJI. · Independent project, not affiliated with DJI.</div></div>'''
+cop='''<div class="cop"><img class="l" src="logo.jpg"><h1><b>IM-LINK</b> Mac</h1><p>User manual · Manuale d’uso</p><p>VERSXX</p><div class="d"><a href="#en">English</a><a href="#it">Italiano</a></div><div class="w">Independent project, not affiliated with DJI. · Progetto indipendente, non affiliato a DJI.</div></div>'''
 h=lambda k,i:build(k).replace('class="lingua"',f'class="lingua" id="{i}"',1)
 CSS=CSS.replace('VERSXX',VERS)
 cop=cop.replace('VERSXX',VERS)
-open('manuale.html','w').write(f'<!doctype html><html lang="it"><meta charset="utf-8"><title>IM-LINK Mac – Manuale / User manual</title><style>{CSS}</style>{cop}{h(0,"it")}{h(1,"en")}</html>')
+open('manuale.html','w').write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>IM-LINK Mac – User manual / Manuale</title><style>{CSS}</style>{cop}{h(1,"en")}{h(0,"it")}</html>')
