@@ -1,9 +1,18 @@
-IM-LINK Mac — third-party software and references
-==================================================
+IM-LINK — third-party software and references
+==============================================
 
-IM-LINK Mac by IMFPV (Ivan Molè). The IM-LINK Mac code is released under the
-MIT License (see LICENSE). The parts below belong to their authors and keep
-their own licenses.
+IM-LINK (Mac and Windows) by IMFPV (Ivan Molè). The IM-LINK code is released
+under the MIT License (see LICENSE). The parts below belong to their authors
+and keep their own licenses.
+
+This file covers IM-LINK Mac. IM-LINK Win has its own list in win/NOTICE,
+with the license texts in win/THIRD-PARTY-LICENSES.txt (FFmpeg, AMD AMF
+headers, NVIDIA nv-codec-headers, Intel libvpl, OpenH264 headers, Spout2,
+LLVM/mingw-w64 runtime). Both versions use the same FFmpeg 8.1.1 source,
+published in the Releases next to IM-LINK Mac 0.13.
+
+IM-LINK Mac
+-----------
 
 FFmpeg 8.1.1 (libavcodec, libavutil) — https://ffmpeg.org
   H.264 and H.265 (HEVC) decoding. License: LGPL 2.1 or later.
