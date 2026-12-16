@@ -45,7 +45,7 @@ All versions: [Releases](../../releases).
 
 > **First public version.** This is the first public release of IM-LINK. If something doesn't work
 > on your setup, or you have ideas and requests, please open an [Issue](../../issues)
-> or write to [@_ivanmole_](https://www.instagram.com/_ivanmole_/) on Instagram.
+> or write to [@\_ivanmole\_](https://www.instagram.com/_ivanmole_/) on Instagram.
 
 ---
 
