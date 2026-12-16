@@ -15,14 +15,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20or%20later-111111" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/macOS-14%2B%20·%20Apple%20Silicon-111111?logo=apple&logoColor=white" alt="macOS 14+, Apple Silicon">
+  <img src="https://img.shields.io/badge/Windows-10%20·%2011%20(64--bit)-111111?logo=windows&logoColor=white" alt="Windows 10/11 64-bit">
   <img src="https://img.shields.io/badge/price-free-fed401?labelColor=111111" alt="Free">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fed401?labelColor=111111" alt="MIT license"></a>
   <a href="https://www.instagram.com/_ivanmole_/"><img src="https://img.shields.io/badge/by-IMFPV-fed401?logo=instagram&logoColor=white&labelColor=111111" alt="by IMFPV"></a>
 </p>
 
-![IM-LINK Mac with the live view of a DJI Goggles 3](docs/cover.png)
+![IM-LINK with the live view of a DJI Goggles 3](docs/cover.png)
 
 <table>
   <tr>
@@ -42,7 +42,7 @@
 | 🪟 **IM-LINK Win** | 0.9 | [**IM-LINK-Win-0.9.zip**](../../releases/download/win-v0.9/IM-LINK-Win-0.9.zip) | Windows 10/11, 64-bit |
 | 🐧 IM-LINK Linux | — | coming soon | Linux |
 
-All versions: [Releases](../../releases). Windows install and guide: [win/README.md](win/README.md).
+All versions: [Releases](../../releases).
 
 > **First public version.** This is the first public release of IM-LINK. If something doesn't work
 > on your setup, or you have ideas and requests, please open an [Issue](../../issues)
@@ -50,27 +50,50 @@ All versions: [Releases](../../releases). Windows install and guide: [win/README
 
 ---
 
-# IM-LINK Mac
+## Install
 
-## Install on Mac (read this, it takes 1 minute)
+<table>
+<tr>
+<th width="50%">🍎 Mac</th>
+<th width="50%">🪟 Windows</th>
+</tr>
+<tr>
+<td valign="top">
 
 1. Open the `.dmg` and drag **IM-LINK Mac** onto **Applications**.
-2. IM-LINK Mac is not notarized by Apple (that needs a paid Apple developer account),
-   so the first time macOS blocks it, sometimes saying the app **"is damaged"**. It is not.
-   Open **Terminal** (Applications › Utilities › Terminal), paste this line and press **Return**:
+2. The app is free and not notarized by Apple, so the first time macOS blocks it,
+   sometimes saying it **"is damaged"**. It is not. Open **Terminal**
+   (Applications › Utilities), paste this line and press **Return**:
 
    ```bash
    xattr -dr com.apple.quarantine "/Applications/IM-LINK Mac.app"
    ```
 
-   Then open IM-LINK Mac again. You only do this once (and again after installing a new version).
+   Needed once, and again after installing a new version.
 3. If macOS asks for access to the **local network**, click **Allow**.
 
-> **Italiano:** trascina l'app in Applicazioni, poi apri il Terminale, incolla
-> `xattr -dr com.apple.quarantine "/Applications/IM-LINK Mac.app"` e premi Invio.
-> Serve una volta sola, anche se il Mac dice che l'app è danneggiata.
+Manual (English + Italian): inside the `.dmg` and in [docs/manuale](docs/manuale/IM-LINK-Mac-Manuale.pdf).
 
-The full manual (English + Italian) is in the `.dmg` and in [docs/manuale](docs/manuale/IM-LINK-Mac-Manuale.pdf).
+</td>
+<td valign="top">
+
+1. Right-click the `.zip` › **Properties** › tick **Unblock** › OK. Then **Extract All…**.
+   There is no installer: keep the files of the folder together.
+2. Open **IM-LINK Win.exe**. The app is free and not signed with a paid certificate,
+   so Windows may say **"Windows protected your PC"**: click **More info › Run anyway**.
+   (With *Smart App Control* on, see the manual, chapter 3.)
+3. With the USB-C cable, the first time Windows asks for permission to set up the
+   connection: click **Yes**.
+
+Manual: **Manual.html** inside the zip (opens in your browser). More in [win/README.md](win/README.md).
+
+</td>
+</tr>
+</table>
+
+> **Italiano.** Mac: trascina l'app in Applicazioni, poi nel Terminale incolla la riga sopra e premi Invio
+> (serve anche se il Mac dice che l'app è danneggiata). Windows: tasto destro sullo zip › Proprietà › Sblocca,
+> poi Estrai tutto; se Windows avvisa: Ulteriori informazioni › Esegui comunque.
 
 ## Connect the goggles
 
@@ -79,28 +102,33 @@ Turn on the goggles and the drone, close DJI Fly on your phone, then pick one:
 | | Wi-Fi | USB-C cable |
 |---|---|---|
 | On the goggles | **Share Liveview to Mobile Device via Wi-Fi** | Same, plus **Settings › About › OTG Wired Connection to Computer** |
-| On the Mac | Join the **DJI-GOGGLES3-…** Wi-Fi with the goggles' password | Plug in the cable (Apple's charging cable works) |
-| Internet on the Mac | No, while on the goggles' network | Yes, Wi-Fi stays free |
+| On the computer | Join the **DJI-GOGGLES3-…** Wi-Fi with the goggles' password | Plug in a USB-C data cable |
+| Internet on the computer | No, while on the goggles' network | Yes, Wi-Fi stays free |
 
-Open IM-LINK Mac: the video starts by itself.
+Open IM-LINK: the video starts by itself.
 
-<p align="center"><img src="docs/img/connect-cable.png" width="560" alt="Goggles connected to the Mac with a USB-C cable"></p>
+<p align="center"><img src="docs/img/connect-cable.png" width="560" alt="Goggles connected to the computer with a USB-C cable"></p>
 
 ## Features
 
-<img src="docs/img/panel.png" width="230" align="right" alt="IM-LINK Mac side panel">
+Same features on Mac and Windows.
 
-- **R** records, **S** saves the last 30 seconds (replay). Files go to *Movies › IM-LINK Mac*.
+<img src="docs/img/panel.png" width="230" align="right" alt="IM-LINK side panel">
+
+- **R** records, **S** saves the last 30 seconds (replay).
+  Files go to *Movies › IM-LINK Mac* on Mac, *Videos › IM-LINK Win* on Windows.
 - **M** slow-mo: the last 10 seconds again in slow motion, in the window, OBS and the live stream.
-- **Stabilization** (no gyro needed, it reads the motion from the picture): Instant (no added delay) or Smooth (steadier, 0.1–0.2 s later).
-- **Framing**: 4:3, 16:9, **9:16 for Reels/TikTok**, 1:1.
+- **Stabilization** (no gyro needed, it reads the motion from the picture):
+  Instant (no added delay) or Smooth (steadier, 0.1–0.2 s later).
+- **Framing**: 4:3, 16:9, **9:16 for Reels/TikTok**, 1:1, plus zoom.
 - **Color**: brightness, contrast, saturation and any **.cube LUT** with an amount slider.
 - **Your logo** (PNG) in any corner.
-- **Live streaming** to YouTube, Twitch or any RTMP server, with microphone and music.
-  The stream key is kept only in the Mac's Keychain.
-- **OBS** through Syphon (add a *Syphon Client* source).
+- **Live streaming** to YouTube, Twitch, Facebook or any RTMP server, with microphone and music.
+  The stream key is kept only in the Mac's Keychain or in Windows Credential Manager, never in a file.
+- **OBS**: Syphon on Mac (*Syphon Client* source), Spout on Windows
+  (free [Spout2 plugin](https://github.com/Off-World-Live/obs-spout2-plugin/releases), then a *Spout2 Capture* source).
 - **HDMI / second screen** in clean full screen.
-- About **6 ms** from the network to the screen on the Mac.
+- Keys: **F** full screen, **D** panel, **U** raw video / output.
 
 <br clear="right">
 
@@ -119,29 +147,21 @@ Open IM-LINK Mac: the video starts by itself.
 > IMFPV accepts no responsibility for any damage or loss.
 > IM-LINK itself works with stock goggles and never changes anything on them.
 
-IM-LINK Mac itself never changes anything on the goggles or the drone.
-
-> Always fly with the goggles: the Mac picture is for watching, recording and streaming.
+> Always fly with the goggles: the computer picture is for watching, recording and streaming.
 
 ## Tested with
 
-DJI Goggles 3, firmware 01.00.14.00 and 01.00.16.00, with O4 air units. Other goggles have not been tested.
+DJI Goggles 3, firmware 01.00.14.00 and 01.00.16.00, with O4 air units, on a Mac with Apple Silicon
+and a Windows 11 PC. Other goggles have not been tested.
 DJI firmware updates can change how the goggles share video.
 
 ## Build from source
 
-Needs only the Xcode command line tools (`xcode-select --install`).
-
-1. Download `ffmpeg-8.1.1.tar.xz` from <https://ffmpeg.org/releases/> (or from this project's release assets)
-   into `mac/terzi/ffmpeg-src/`.
-2. Run:
-
-   ```bash
-   mac/app/costruisci.sh --dmg
-   ```
-
-The script builds a reduced FFmpeg (H.264/HEVC decoders only, LGPL), the app in `mac/IM-LINK Mac.app`
-and the `.dmg`.
+- **Mac**: needs only the Xcode command line tools (`xcode-select --install`).
+  Put `ffmpeg-8.1.1.tar.xz` (from <https://ffmpeg.org/releases/> or this project's release assets)
+  into `mac/terzi/ffmpeg-src/`, then run `mac/app/costruisci.sh --dmg`.
+  It builds a reduced FFmpeg (H.264/HEVC decoders only, LGPL), the app and the `.dmg`.
+- **Windows**: cross-compiled on a Mac with llvm-mingw. Steps in [win/README.md](win/README.md#build-from-source).
 
 ## Privacy
 
@@ -150,10 +170,12 @@ streaming service you chose.
 
 ## License and credits
 
-IM-LINK Mac code: [MIT](LICENSE). Third-party software and references, with their licenses: [NOTICE](NOTICE).
+IM-LINK code: [MIT](LICENSE). Third-party software and references, with their licenses:
+[NOTICE](NOTICE) (Mac: [mac/NOTICE](mac/NOTICE), Windows: [win/NOTICE](win/NOTICE)).
 
 - [FFmpeg](https://ffmpeg.org) (LGPL 2.1+) for H.264/H.265 decoding, as separate, replaceable libraries.
-- [Syphon Framework](https://github.com/Syphon/Syphon-Framework) (BSD) for OBS output.
+  Source: `ffmpeg-8.1.1.tar.xz` in the [Mac 0.13 release](../../releases/tag/mac-v0.13).
+- [Syphon Framework](https://github.com/Syphon/Syphon-Framework) (BSD) for OBS output on Mac.
 - [DJI Goggles Bridge](https://github.com/Evols/dji-goggles-bridge) by Baptiste Hutteau and contributors
   (CC BY 4.0), reference for the USB-C cable input.
 - [dji_protocol](https://github.com/samuelsadok/dji_protocol) by Samuel Sadok, reference for the Wi-Fi input.
