@@ -58,7 +58,7 @@ final class Replay {
         sessione = s; dim = d; t0 = adesso()
     }
 
-    private static func chiave(_ sb: CMSampleBuffer) -> Bool {
+    static func chiave(_ sb: CMSampleBuffer) -> Bool {
         guard let a = CMSampleBufferGetSampleAttachmentsArray(sb, createIfNecessary: false) as? [[CFString: Any]],
               let p = a.first else { return true }
         return !(p[kCMSampleAttachmentKey_NotSync] as? Bool ?? false)
@@ -78,6 +78,19 @@ final class Replay {
         coda.sync {
             guard let a = pezzi.first, let b = pezzi.last else { return 0 }
             return CMSampleBufferGetPresentationTimeStamp(b).seconds - CMSampleBufferGetPresentationTimeStamp(a).seconds
+        }
+    }
+
+    /// Gli ultimi `sec` secondi, a partire da un fotogramma chiave (per il rallentatore).
+    func ultimi(_ sec: Double) -> [CMSampleBuffer] {
+        coda.sync {
+            guard let ultimo = pezzi.last else { return [] }
+            let fine = CMSampleBufferGetPresentationTimeStamp(ultimo).seconds
+            var i = 0
+            for (k, sb) in pezzi.enumerated() where Replay.chiave(sb) {
+                if fine - CMSampleBufferGetPresentationTimeStamp(sb).seconds >= sec { i = k } else { break }
+            }
+            return Array(pezzi[i...])
         }
     }
 

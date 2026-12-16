@@ -6,11 +6,11 @@
 
 <p align="center">
   <b>Live video from DJI Goggles 3 on your computer.</b><br>
-  Wi-Fi or USB-C · record · 30 s replay · OBS · live streaming · HDMI
+  Wi-Fi or USB-C · record · 30 s replay · slow-mo · OBS · live streaming · HDMI
 </p>
 
 <p align="center">
-  <a href="../../releases/download/mac-v0.12/IM-LINK-Mac-0.12.dmg"><img src="https://img.shields.io/badge/Download%20for%20Mac-v0.12-fed401?style=for-the-badge&logo=apple&logoColor=white&labelColor=111111" alt="Download for Mac"></a>
+  <a href="../../releases/download/mac-v0.13/IM-LINK-Mac-0.13.dmg"><img src="https://img.shields.io/badge/Download%20for%20Mac-v0.13-fed401?style=for-the-badge&logo=apple&logoColor=white&labelColor=111111" alt="Download for Mac"></a>
 </p>
 
 <p align="center">
@@ -37,11 +37,15 @@
 
 | | Version | Download | Needs |
 |---|---|---|---|
-| 🍎 **IM-LINK Mac** | 0.12 | [**IM-LINK-Mac-0.12.dmg**](../../releases/download/mac-v0.12/IM-LINK-Mac-0.12.dmg) | macOS 14+, Apple Silicon (M1 or later) |
+| 🍎 **IM-LINK Mac** | 0.13 | [**IM-LINK-Mac-0.13.dmg**](../../releases/download/mac-v0.13/IM-LINK-Mac-0.13.dmg) | macOS 14+, Apple Silicon (M1 or later) |
 | 🪟 IM-LINK Win | — | coming soon | Windows |
 | 🐧 IM-LINK Linux | — | coming soon | Linux |
 
 All versions: [Releases](../../releases).
+
+> **First public version.** This is the first public release of IM-LINK. If something doesn't work
+> on your setup, or you have ideas and requests, please open an [Issue](../../issues)
+> or write to [@_ivanmole_](https://www.instagram.com/_ivanmole_/) on Instagram.
 
 ---
 
@@ -86,8 +90,9 @@ Open IM-LINK Mac: the video starts by itself.
 <img src="docs/img/panel.png" width="230" align="right" alt="IM-LINK Mac side panel">
 
 - **R** records, **S** saves the last 30 seconds (replay). Files go to *Movies › IM-LINK Mac*.
-- **Stabilization**: Instant (no added delay) or Smooth.
-- **Fisheye fix** and framing: 4:3, 16:9, **9:16 for Reels/TikTok**, 1:1.
+- **M** slow-mo: the last 10 seconds again in slow motion, in the window, OBS and the live stream.
+- **Stabilization** (no gyro needed, it reads the motion from the picture): Instant (no added delay) or Smooth (steadier, 0.1–0.2 s later).
+- **Framing**: 4:3, 16:9, **9:16 for Reels/TikTok**, 1:1.
 - **Color**: brightness, contrast, saturation and any **.cube LUT** with an amount slider.
 - **Your logo** (PNG) in any corner.
 - **Live streaming** to YouTube, Twitch or any RTMP server, with microphone and music.
@@ -102,9 +107,16 @@ Open IM-LINK Mac: the video starts by itself.
 
 - **Stock DJI Goggles 3**: the DJI "Share Liveview" stream, about **10 Mbit/s**. Works as it is,
   nothing to install on the goggles. Choose **DJI liveview** as video source.
-- **IM-TAP** (a separate goggles modification, not part of IM-LINK): the drone's native H.264,
+- **IM-TAP** (coming soon, a separate goggles modification, not part of IM-LINK): the drone's native H.264,
   1440×1080 at 50/60 fps, up to **60 Mbit/s**, no OSD, **over the USB-C cable only**.
   IM-LINK only reads that stream, and can record the **original file bit-exact**, without re-encoding.
+  IM-TAP video is fisheye: **Correct the lens** in the panel straightens it. The DJI liveview is already
+  straight, so leave that off with stock goggles.
+
+> **IM-TAP disclaimer.** IM-TAP is not released yet. It is a root modification of the goggles:
+> using it is at your own risk. It may void your warranty and could damage the device.
+> IMFPV accepts no responsibility for any damage or loss.
+> IM-LINK itself works with stock goggles and never changes anything on them.
 
 IM-LINK Mac itself never changes anything on the goggles or the drone.
 
@@ -112,7 +124,7 @@ IM-LINK Mac itself never changes anything on the goggles or the drone.
 
 ## Tested with
 
-DJI Goggles 3, firmware 01.00.16.00. Other goggles have not been tested.
+DJI Goggles 3, firmware 01.00.14.00 and 01.00.16.00, with O4 air units. Other goggles have not been tested.
 DJI firmware updates can change how the goggles share video.
 
 ## Build from source
@@ -147,3 +159,6 @@ IM-LINK Mac code: [MIT](LICENSE). Third-party software and references, with thei
 
 DJI and DJI Goggles are trademarks of SZ DJI Technology Co., Ltd.
 IM-LINK is an independent project, not made, endorsed or affiliated with DJI.
+
+IM-LINK is provided "as is", without warranty of any kind (see [LICENSE](LICENSE)).
+Use it only for watching, recording and streaming: always fly with the goggles.

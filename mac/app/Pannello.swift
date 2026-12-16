@@ -25,6 +25,7 @@ final class Pannello: NSObject {
     private let scorri = NSScrollView()
     private var imp: Impostazioni
     private let cambiate: (Impostazioni) -> Void
+    var azioneRallenty: () -> Void = {}
     var azioneRec: () -> Void = {}, azioneReplay: () -> Void = {}, azioneSchermo: () -> Void = {}
     var azioneDiretta: () -> Void = {}, azioneChiave: () -> Void = {}
     private let vai = NSButton(title: "Go live", target: nil, action: nil), statoDiretta = NSTextField(labelWithString: "Off")
@@ -38,6 +39,7 @@ final class Pannello: NSObject {
     // comandi
     private let rec = NSButton(title: "● Record", target: nil, action: nil)
     private let salvaReplay = NSButton(title: "Save replay", target: nil, action: nil)
+    private let rallenty = NSButton(title: "Slow-mo", target: nil, action: nil)
     private let finestraMostra = NSSegmentedControl(labels: ["Raw video", "Output"], trackingMode: .selectOne, target: nil, action: nil)
     private let schermoIntero = NSButton(title: "Full screen", target: nil, action: nil)
     // impostazioni
@@ -54,7 +56,7 @@ final class Pannello: NSObject {
     private let hdmi = NSPopUpButton(), hdmiSorgente = NSPopUpButton()
     private let sorgente = NSPopUpButton(), indirizzo = NSTextField(string: "")
     private var nomiSchermi: [String] = []
-    private let replay = NSButton(checkboxWithTitle: "Keep the last 30 s (S saves)", target: nil, action: nil)
+    private let replay = NSButton(checkboxWithTitle: "Keep the last 30 s (S saves, M slow-mo)", target: nil, action: nil)
     private let valIntensita = NSTextField(labelWithString: ""), valCampo = NSTextField(labelWithString: ""), valZoom = NSTextField(labelWithString: "")
     private let valInquadratura = NSTextField(labelWithString: "")
     // dati
@@ -70,13 +72,15 @@ final class Pannello: NSObject {
         rec.bezelStyle = .rounded; rec.controlSize = .large; rec.font = .systemFont(ofSize: 14, weight: .bold)
         rec.bezelColor = .systemRed; rec.contentTintColor = .white
         salvaReplay.bezelStyle = .rounded; salvaReplay.controlSize = .large
+        rallenty.bezelStyle = .rounded; rallenty.controlSize = .large
         schermoIntero.bezelStyle = .rounded
         finestraMostra.segmentDistribution = .fillEqually
-        for (b, sel) in [(rec, #selector(premiRec)), (salvaReplay, #selector(premiReplay)), (schermoIntero, #selector(premiSchermo))] {
+        for (b, sel) in [(rec, #selector(premiRec)), (salvaReplay, #selector(premiReplay)), (rallenty, #selector(premiRallenty)), (schermoIntero, #selector(premiSchermo))] {
             b.target = self; b.action = sel
         }
         finestraMostra.target = self; finestraMostra.action = #selector(cambia(_:))
         rec.toolTip = "Start/stop recording (R)"; salvaReplay.toolTip = "Save the last 30 seconds (S)"
+        rallenty.toolTip = "Slow-motion replay of the last 10 seconds (M). Press again to go back to live."
         finestraMostra.toolTip = "What the window shows (U). Fly with Raw video: it has the lowest delay."
         schermoIntero.toolTip = "Full screen (F)"
 
@@ -155,7 +159,8 @@ final class Pannello: NSObject {
             b.widthAnchor.constraint(equalToConstant: interno).isActive = true
             return b
         }
-        let pulsanti = NSStackView(views: [rec, salvaReplay]); pulsanti.distribution = .fillEqually; pulsanti.spacing = 8
+        var tuttiPulsanti = [rec, salvaReplay, rallenty]
+        let pulsanti = NSStackView(views: tuttiPulsanti); pulsanti.distribution = .fillEqually; pulsanti.spacing = 8
         pulsanti.widthAnchor.constraint(equalToConstant: interno).isActive = true
         let vistaRiga = NSStackView(views: [finestraMostra, schermoIntero]); vistaRiga.spacing = 8
         vistaRiga.widthAnchor.constraint(equalToConstant: interno).isActive = true
@@ -317,7 +322,7 @@ final class Pannello: NSObject {
         logoImg.selectItem(at: imp.logoMio && !imp.logoFile.isEmpty ? 1 : 0)
         logoDim.doubleValue = imp.logoDim; valLogo.stringValue = String(format: "%.0f%%", imp.logoDim * 100)
         logoDim.isEnabled = imp.logo
-        salvaReplay.isEnabled = imp.replay
+        salvaReplay.isEnabled = imp.replay; rallenty.isEnabled = imp.replay
         hdmi.removeAllItems()
         hdmi.addItem(withTitle: "Off")
         if nomiSchermi.isEmpty { hdmi.addItem(withTitle: "No external screen"); hdmi.lastItem?.isEnabled = false }
@@ -390,6 +395,7 @@ final class Pannello: NSObject {
     }
     @objc private func premiRec() { azioneRec() }
     @objc private func premiReplay() { azioneReplay() }
+    @objc private func premiRallenty() { azioneRallenty() }
     @objc private func premiSchermo() { azioneSchermo() }
 
     private func scegliMusica() {

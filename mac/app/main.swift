@@ -3,6 +3,7 @@
 import AppKit
 import AVFoundation
 import CoreImage
+import UniformTypeIdentifiers
 
 /// "0.3 (build 20261210.1950)" dal pacchetto; "prova" se lanciata fuori dall'app.
 let versione: String = {
@@ -238,6 +239,12 @@ final class App: NSObject, NSApplicationDelegate {
     private var ricollegato = -100.0
     let regFinestra = RegFinestra()
     let replay = Replay()
+    let rallenty = Rallenty()
+    /// Replay in corso (rallentatore): schermo e uscite mostrano il replay, non il dal vivo.
+    private var fermoSulReplay: Bool {
+        var f = rallenty.attivo
+        return f
+    }
     let diretta = Diretta()
     private var tasti: [NSMenuItem] = []      // scorciatoie di una sola lettera: spente mentre si scrive
     private var tutti: [Registrazione] { [regUscita, regOriginale, regNativo, regFinestra.reg] }
@@ -269,6 +276,7 @@ final class App: NSObject, NSApplicationDelegate {
         pannello = Pannello(imp) { [unowned self] n in self.cambiaImpostazioni(n) }
         pannello!.azioneRec = { [unowned self] in self.registra(nil) }
         pannello!.azioneReplay = { [unowned self] in self.salvaReplay(nil) }
+        pannello!.azioneRallenty = { [unowned self] in self.rallenta(nil) }
         pannello!.azioneSchermo = { [unowned self] in self.finestra.toggleFullScreen(nil) }
         pannello!.azioneDiretta = { [unowned self] in self.vaiInDiretta() }
         pannello!.azioneChiave = { [unowned self] in _ = self.chiediChiave() }
@@ -393,6 +401,9 @@ final class App: NSObject, NSApplicationDelegate {
                 var i = imp; i.hdmiSchermo = n; i.hdmiUscita = !CommandLine.arguments.contains("--hdmi-grezzo")
                 imp = i; lucchettoImp.lock(); impThread = i; lucchettoImp.unlock(); uscita?.aggiorna(i); esterno.usa(n)
             }
+            if let k = CommandLine.arguments.firstIndex(of: "--prova-rallenty"), k + 1 < CommandLine.arguments.count, let dopo = Double(CommandLine.arguments[k + 1]) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + dopo) { [unowned self] in self.rallenta(nil) }
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + s) { [unowned self] in self.fineProva(cartella) }
         }
     }
@@ -410,26 +421,28 @@ final class App: NSObject, NSApplicationDelegate {
         Cadenza.segna(adesso())
         if nascondi { return }       // immagine grigia del tap e quelle costruite sopra: non si mostrano
         schermo.conta(pb)
-        if !i.mostraUscita || uscita == nil { schermo.mostra(pb) }
+        let lento = fermoSulReplay
+        if !lento && (!i.mostraUscita || uscita == nil) { schermo.mostra(pb) }
         let hdmi = !i.hdmiSchermo.isEmpty
-        if hdmi && (!i.hdmiUscita || uscita == nil) { esterno.schermo.mostra(pb) }
+        if !lento && hdmi && (!i.hdmiUscita || uscita == nil) { esterno.schermo.mostra(pb) }
         regOriginale.aggiungi(pb, t)
         nImmagini += 1
         if nImmagini == 120, CommandLine.arguments.contains("--calibra") { uscita?.calibra(pb) }
         let obs = syphon.map { iml_syphon_clienti($0) > 0 } ?? false
-        if obs || i.replay || i.mostraUscita || (hdmi && i.hdmiUscita) || regUscita.attiva || diretta.attiva || CommandLine.arguments.contains("--uscita") {
+        if obs || i.replay || lento || i.mostraUscita || (hdmi && i.hdmiUscita) || regUscita.attiva || diretta.attiva || CommandLine.arguments.contains("--uscita") {
             uscita?.nuova(pb, t)
         }
     }
 
     func uscitaPronta(_ pb: CVPixelBuffer, _ t: Double) {
         lucchettoImp.lock(); let i = impThread; lucchettoImp.unlock()
+        if i.replay { replay.aggiungi(pb, t) }      // la memoria del replay resta sempre dal vivo
+        if fermoSulReplay { return }
         if i.mostraUscita { schermo.mostra(pb) }
         if !i.hdmiSchermo.isEmpty && i.hdmiUscita { esterno.schermo.mostra(pb) }
         if let s = syphon { iml_syphon_pubblica(s, pb) }
         regUscita.aggiungi(pb, t)
         diretta.aggiungi(pb)
-        if i.replay { replay.aggiungi(pb, t) }
         if prova != nil { ultimaUscita = pb; if CommandLine.arguments.contains("--misura") { misuraMoto(pb) } }
     }
 
@@ -688,6 +701,34 @@ final class App: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Tasto M: replay al rallentatore degli ultimi 10 s su finestra, OBS, diretta e registrazione dell'uscita.
+    @objc func rallenta(_ s: Any?) {
+        guard imp.replay else { return vista.avviso("Slow-mo needs Replay: turn it on in Settings (Cmd+,)") }
+        if rallenty.attivo { rallenty.ferma(); return }
+        let pezzi = replay.ultimi(Rallenty.secondi)
+        guard pezzi.count > 10 else { return vista.avviso("Nothing to replay yet") }
+        let fps = Double(Cadenza.fps ?? 30)
+        let f = Rallenty.fattore(fps)
+        vista.avviso(String(format: "SLOW-MO %.0f× (%.0f → %.0f fps)  ·  M = back to live", f, fps, fps / f))
+        lucchettoImp.lock(); let i = impThread; lucchettoImp.unlock()
+        let inizio = adesso()
+        rallenty.avvia(pezzi, fattore: f, mostra: { [unowned self] pb in
+            self.schermo.mostra(pb)
+            if !i.hdmiSchermo.isEmpty { self.esterno.schermo.mostra(pb) }
+            if let s = self.syphon { iml_syphon_pubblica(s, pb) }
+            self.regUscita.aggiungi(pb, adesso())
+            self.diretta.aggiungi(pb)
+        }, fine: { [unowned self] n in
+            let d = adesso() - inizio
+            self.vista.avviso("Live")
+            if self.prova != nil { print(String(format: "rallentatore: %d immagini in %.1f s (%.1f fps mostrati), fattore %.0f, sorgente %.0f fps", n, d, Double(n) / max(d, 0.001), f, fps)) }
+        })
+    }
+
+
+
+
+
     @objc func mostraUscita(_ s: Any?) {
         var n = imp; n.mostraUscita.toggle()
         cambiaImpostazioni(n)
@@ -755,9 +796,12 @@ final class App: NSObject, NSApplicationDelegate {
         let sv = rg.submenu!.addItem(withTitle: "Save Replay (last 30 s)", action: #selector(salvaReplay(_:)), keyEquivalent: "s")
         sv.keyEquivalentModifierMask = []
         sv.target = self
+        let sm = rg.submenu!.addItem(withTitle: "Slow-mo Replay (last 10 s)", action: #selector(rallenta(_:)), keyEquivalent: "m")
+        sm.keyEquivalentModifierMask = []
+        sm.target = self
         let c = rg.submenu!.addItem(withTitle: "Open Recordings Folder", action: #selector(apriCartella(_:)), keyEquivalent: "")
         c.target = self
-        tasti = [f, b, u, r, sv]
+        tasti = [f, b, u, r, sv, sm]
         NSApp.mainMenu = m
     }
 

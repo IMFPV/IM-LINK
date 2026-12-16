@@ -1,8 +1,9 @@
 // Uscita elaborata (per OBS, registrazione e replay): un solo passaggio sulla GPU fa
 // formato/inquadratura, zoom, correzione fisheye, stabilizzazione e logo, da NV12 a BGRA.
 // La stabilizzazione stima il movimento tra un'immagine e la successiva (stab.c, nessun giroscopio
-// nel flusso) e lo liscia: "subito" senza ritardo, "morbida" guardando avanti (fino a 0,22 s, solo
-// sull'uscita). La correzione è una rotazione 3D della camera, non uno spostamento piatto.
+// nel flusso) e lo liscia: "subito" senza ritardo (livello + velocità), "morbida" guardando avanti
+// (fino a 0,22 s, solo sull'uscita, retta pesata su passato e futuro). Dal 16 dic 2026, provata con
+// mac/banco. La correzione è una rotazione 3D della camera, non uno spostamento piatto; lo zoom no.
 import AppKit
 import Metal
 import MetalKit
@@ -100,8 +101,11 @@ final class Uscita {
 
     // stabilizzazione
     private var percorso = Moto()                // posizione accumulata della camera
-    private var liscio = Moto()                  // per "subito"
     private var attesa: [(CVPixelBuffer, Double, Moto, Moto)] = []   // per "morbida": immagine, tempo, percorso, scossa
+    // "subito": lisciamento doppio esponenziale (livello + velocità della camera)
+    private var livelloCam = Moto(), velCam = Moto(), occupato = 0.0, camPronta = false
+    // "morbida": percorso delle ultime immagini e larghezza di lisciamento scelta per quelle mostrate
+    private var storia: [Moto] = [], scelte: [Int] = [], scelta = 0.0
     private var tPrec = 0.0, dtMedio = 1.0 / 60   // intervallo vero tra le immagini
     /// Solo prove: aggiunge un tremolio noto (8–17 Hz, come le vibrazioni di un drone) prima di stabilizzare.
     var scossaProva = 0.0
@@ -225,7 +229,11 @@ final class Uscita {
     }
 
     /// Da chiamare quando il flusso salta (nuova sessione, pacchetti persi a raffica).
-    func azzera() { coda.async { [self] in iml_stab_reset(stimatore); attesa.removeAll(); liscio = percorso; tPrec = 0 } }
+    func azzera() { coda.async { [self] in iml_stab_reset(stimatore); azzeraFiltri(); tPrec = 0 } }
+
+    private func azzeraFiltri() {
+        attesa.removeAll(); storia.removeAll(); scelte.removeAll(); scelta = 0; camPronta = false
+    }
 
     // MARK: lavoro sulla coda
 
@@ -233,7 +241,7 @@ final class Uscita {
         lucchetto.lock()
         if let n = nuoveImp {
             if n.stabilizzazione != imp.stabilizzazione || n.fisheye != imp.fisheye || n.campoLente != imp.campoLente {
-                iml_stab_reset(stimatore); attesa.removeAll(); liscio = percorso
+                iml_stab_reset(stimatore); azzeraFiltri()
             }
             imp = n; nuoveImp = nil
         }
@@ -253,34 +261,105 @@ final class Uscita {
         if tPrec > 0 { dtMedio += (min(1.0 / 15, max(1.0 / 120, t - tPrec)) - dtMedio) * 0.05 }
         tPrec = t
         let (lim, _) = margini()
+        let L = limiti(lim)
         let q = imp.intensita
-        // Un solo filtro passa-basso sul percorso della camera. "Subito": costante corta, nessun ritardo.
-        // "Morbida": costante lunga, e si mostra l'immagine di D fotogrammi prima: il ritardo del filtro
-        // si annulla (una virata a velocità costante resta dritta) e il tremolio sparisce molto di più.
-        let morbida = imp.stabilizzazione == .morbida
-        let anticipo = morbida ? 0.08 + 0.14 * q : 0                    // s (max 0,22)
-        let tau = morbida ? anticipo + 0.10 + 0.35 * q : 0.04 + 0.22 * q
-        liscio = liscio + (percorso - liscio) * (1 - exp(-dtMedio / tau))
-        let D = Int((anticipo / dtMedio).rounded())
-        attesa.append((pb, t, percorso, sc))
-        if attesa.count > D + 1 { attesa.removeFirst(attesa.count - (D + 1)) }
-        guard attesa.count > D else { return }
-        let i = attesa.count - 1 - D
-        let c = attesa[i].2 - liscio
-        let cl = limita(c, lim)
-        liscio = liscio + (c - cl)          // al bordo il filtro insegue la camera invece di sbattere
-        disegna(attesa[i].0, attesa[i].1, cl + attesa[i].3)
+        // Provato su voli registrati con mac/banco (stesse formule): rispetto al vecchio filtro passa-basso
+        // le virate e il volo dritto non restano indietro, quindi il margine resta libero per il tremolio.
+        // Lo zoom non si corregge: in FPV viene dal volo in avanti (la scena si allarga), non da una scossa.
+        if imp.stabilizzazione == .morbida {
+            // "Morbida": si mostra l'immagine di D fotogrammi prima, e il movimento voluto è una retta ai
+            // minimi quadrati pesata sul passato e su quei D fotogrammi futuri: una virata resta dritta e
+            // senza ritardo, il tremolio si media su molte immagini.
+            let anticipo = 0.08 + 0.14 * q                                  // s (max 0,22)
+            let D = Int((anticipo / dtMedio).rounded())
+            let sg0 = (0.12 + 0.30 * q) / dtMedio                           // larghezza della campana (immagini)
+            let Kmax = Int((2.5 * sg0).rounded(.up))
+            attesa.append((pb, t, percorso, sc))
+            if attesa.count > D + 1 { attesa.removeFirst(attesa.count - (D + 1)) }
+            storia.append(percorso)
+            if storia.count > Kmax + D + 1 { storia.removeFirst(storia.count - (Kmax + D + 1)) }
+            guard attesa.count > D else { return }
+            let i = storia.count - 1 - D
+            // Più larghezze, dalla più morbida alla più stretta: si usa la più morbida che non porta
+            // la correzione oltre il 70% del margine; si stringe subito, si riallarga piano.
+            let frazioni = [1, 0.75, 0.55, 0.4, 0.28, 0.2]
+            var cs: [Moto] = []
+            var lv = frazioni.count - 1
+            for (f, fr) in frazioni.enumerated() {
+                let c = rettaCentrata(i, D, sg0 * fr)
+                cs.append(c)
+                if occupazione(c, L) <= 0.7 { lv = f; break }
+            }
+            scelte.append(lv)
+            if scelte.count > D + 1 { scelte.removeFirst(scelte.count - (D + 1)) }
+            let m = Double(scelte.max() ?? 0)
+            scelta += (m - scelta) * (m > scelta ? 0.5 : 1 - exp(-dtMedio / 0.25))
+            var f0 = Int(scelta), fr = scelta - Double(f0)
+            if f0 >= frazioni.count - 1 { f0 = frazioni.count - 2; fr = 1 }
+            while cs.count <= f0 + 1 { cs.append(rettaCentrata(i, D, sg0 * frazioni[cs.count])) }
+            let c = cs[f0] * (1 - fr) + cs[f0 + 1] * fr
+            disegna(attesa[0].0, attesa[0].1, limita(c, L) + attesa[0].3)
+        } else {
+            // "Subito": lisciamento doppio esponenziale (Brown, livello + velocità). Segue una virata a
+            // velocità costante senza restare indietro. Se la correzione resta a lungo vicina al bordo,
+            // il filtro diventa più svelto (deciso sulla parte lenta, non sul tremolio).
+            if !camPronta { livelloCam = percorso; velCam = Moto(); occupato = 0; camPronta = true }
+            let tau = 0.08 + 0.20 * q
+            let previsto = livelloCam + velCam * dtMedio
+            var e = percorso - previsto
+            e.s = 0
+            occupato += (occupazione(e, L) - occupato) * (1 - exp(-dtMedio / 0.12))
+            let te = tau * (1 - 0.5 * min(1, max(0, (occupato - 0.45) / 0.55)))
+            let th = exp(-dtMedio / te)
+            livelloCam = previsto + e * (1 - th * th)
+            velCam = velCam + e * ((1 - th) * (1 - th) / dtMedio)
+            var c = percorso - livelloCam
+            c.s = 0
+            disegna(pb, t, limita(c, L) + sc)
+        }
     }
 
-    private func limita(_ c: Moto, _ lim: (Double, Double)) -> Moto {
-        // margine diviso: 60% agli spostamenti, 40% al rollio, così gli angoli non escono mai insieme
+    /// "Morbida": correzione per l'immagine `i` di `storia` (con D immagini dopo di lei), retta pesata
+    /// con campana di larghezza `sg` immagini; il futuro pesa un po' meno.
+    private func rettaCentrata(_ i: Int, _ D: Int, _ sg: Double) -> Moto {
+        let K = Int((2.5 * sg).rounded(.up))
+        var S0 = 0.0, S1 = 0.0, S2 = 0.0, T0 = Moto(), T1 = Moto()
+        for j in max(-K, -i)...D {
+            let k = i + j
+            guard k < storia.count else { break }
+            var w = exp(-0.5 * Double(j * j) / (sg * sg))
+            if j > 0 { w *= 1 - Double(j) / Double(D + 1) * 0.5 }
+            let d = storia[k] - storia[i]
+            let x = Double(j)
+            S0 += w; S1 += w * x; S2 += w * x * x
+            T0 = T0 + d * w; T1 = T1 + d * (w * x)
+        }
+        let det = S0 * S2 - S1 * S1
+        guard det > 1e-9 else { return Moto() }
+        var c = (T0 * S2 - T1 * S1) * (-1 / det)       // percorso - liscio
+        c.s = 0
+        return c
+    }
+
+    /// Limiti della correzione: spostamenti x, y e rollio. Margine diviso: 60% agli spostamenti,
+    /// 40% al rollio, così gli angoli non escono mai insieme.
+    private func limiti(_ lim: (Double, Double)) -> (x: Double, y: Double, a: Double) {
         let (_, (mezza, _)) = margini()
         let (w, h) = imp.formato.dimensioni
         let diag = mezza * sqrt(1 + pow(Double(w) / Double(h), 2))
         let ra = min(0.20, 0.4 * min(lim.0, lim.1) / max(diag, 0.1))
+        return (0.6 * lim.0, 0.6 * lim.1, ra)
+    }
+
+    /// Quanto la correzione si avvicina al limite (1 = al limite), sull'asse più vicino.
+    private func occupazione(_ c: Moto, _ L: (x: Double, y: Double, a: Double)) -> Double {
+        max(abs(c.x) / max(L.x, 1e-6), abs(c.y) / max(L.y, 1e-6), abs(c.a) / max(L.a, 1e-6))
+    }
+
+    private func limita(_ c: Moto, _ L: (x: Double, y: Double, a: Double)) -> Moto {
         // limite morbido: lineare al centro, frena dolcemente verso il bordo
         func m(_ v: Double, _ l: Double) -> Double { l > 1e-6 ? l * tanh(v / l) : 0 }
-        return Moto(x: m(c.x, 0.6 * lim.0), y: m(c.y, 0.6 * lim.1), a: m(c.a, ra), s: m(c.s, 0.03))
+        return Moto(x: m(c.x, L.x), y: m(c.y, L.y), a: m(c.a, L.a), s: m(c.s, 0.03))
     }
 
     /// Geometria della finestra d'uscita: (margini x,y per la stabilizzazione), (mezza altezza, spostamento x).

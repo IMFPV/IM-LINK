@@ -28,7 +28,8 @@ enum Cadenza {
         let tolto = max(3, n1 / 10)
         guard n1 >= 15, abs(n1 - n2) <= tolto, abs(n1 - n3) <= tolto else { return nil }
         let f = Double(n1)
-        let g: Int32 = [24, 25, 30, 50, 60].min(by: { abs(Double($0) - f) < abs(Double($1) - f) })!
+        // 100: O4 in modalità racing (1080p 100 fps)
+        let g: Int32 = [24, 25, 30, 50, 60, 100, 120].min(by: { abs(Double($0) - f) < abs(Double($1) - f) })!
         noto = g
         return g
     }

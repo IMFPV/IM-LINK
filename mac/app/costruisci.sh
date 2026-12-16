@@ -3,6 +3,16 @@
 # Servono solo gli strumenti da riga di comando di Xcode (xcode-select --install).
 set -euo pipefail
 cd "$(dirname "$0")"
+# Funzioni non ancora pubbliche (decisione di Ivan, 14 dic 2026): la sua versione le ha tutte, quella
+# pubblica (--pubblica) ne riceve una nuova per aggiornamento. Ognuna: NOME (flag #if NOME) e il suo file.
+# Quando una esce, si toglie da qui e si tolgono i suoi #if.
+PRIVATE=()
+DMG=0; PUBBLICA=0
+for a in "$@"; do case "$a" in --dmg) DMG=1 ;; --pubblica) PUBBLICA=1 ;; esac; done
+EXTRA=(); FLAG=()
+if [ $PUBBLICA = 0 ]; then
+  for p in ${PRIVATE[@]+"${PRIVATE[@]}"}; do FLAG+=(-D "${p%%:*}"); EXTRA+=("${p#*:}"); done
+fi
 # Versione: cambiala qui quando aggiungi funzioni. La build (data e ora) cambia da sola.
 # 0.1 video dal vivo · 0.2 registrazione e Syphon/OBS · 0.3 stabilizzazione, fisheye, formati,
 # logo, replay, app autonoma · 0.4 pannello integrato con dati, uscita HDMI pulita, interfaccia in inglese
@@ -12,7 +22,8 @@ cd "$(dirname "$0")"
 # 0.11 IM-TAP: anche H.264 nativo del drone (1440x1080, 50-60 fps, ~64 Mbit/s), codec riconosciuto da solo, H.264 con thread per slice; file e replay sulla griglia vera (50 o 60 fps); IM-TAP rifà adb forward dopo stacca/riattacca
 # 0.12 IM-TAP: file "originale" copiato dal flusso del drone senza ricompressione (H.264/H.265, fino a 60 Mbit/s); velocità dei file misurata su 3 s uguali; testo di stato più largo
 # 0.6 LUT 3D, registrazione della finestra intera, pacchetto .dmg
-VERSIONE=0.12
+# 0.13 Slow-mo (tasto M, ultimi 10 s al rallentatore); stabilizzazione nuova (Instant: doppio esponenziale; Smooth: retta pesata con anticipo e larghezza scelta dal margine), niente correzione dello zoom
+VERSIONE=0.13
 BUILD=$(date +%Y%m%d.%H%M)
 # FFmpeg ridotto: solo decodifica H.264 e H.265 (H.265 per IM-TAP), licenza LGPL (niente x264/x265 GPL di Homebrew).
 FFV=8.1.1
@@ -48,7 +59,7 @@ clang -c -O2 -Wall -fobjc-arc -mmacosx-version-min=14.0 usb.m -o "$T/usb.o"
 # -Onone di proposito: con -O (Swift 5.8) il thread di decodifica restava fermo in attesa e
 # il video non partiva. Il lavoro pesante è in libavcodec e decoder.c, già ottimizzati.
 swiftc -Onone -target "$(uname -m)-apple-macos14.0" -import-objc-header ponte.h \
-  Rtmp.swift Audio.swift Diretta.swift Ricevitore.swift Registratore.swift RegNativo.swift Impostazioni.swift Uscita.swift Replay.swift RegFinestra.swift Pannello.swift Animazione.swift Apertura.swift SchermoEsterno.swift main.swift "$T"/*.o -L"$FF/lib" -lavcodec -lavutil -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
+  Rtmp.swift Audio.swift Diretta.swift Ricevitore.swift Registratore.swift RegNativo.swift Impostazioni.swift Uscita.swift Replay.swift Rallenty.swift RegFinestra.swift Pannello.swift Animazione.swift Apertura.swift SchermoEsterno.swift ${EXTRA[@]+"${EXTRA[@]}"} main.swift ${FLAG[@]+"${FLAG[@]}"} "$T"/*.o -L"$FF/lib" -lavcodec -lavutil -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
   -framework IOSurface -framework OpenGL -framework Metal -framework VideoToolbox -framework MetalKit -framework IOUSBHost -framework IOKit -o "$T/IM-LINK-Mac"
 
 mkdir "$T/i.iconset"
@@ -87,12 +98,16 @@ cat > "$APP/Contents/Info.plist" <<'P'
 P
 plutil -replace CFBundleShortVersionString -string "$VERSIONE" "$APP/Contents/Info.plist"
 plutil -replace CFBundleVersion -string "$BUILD" "$APP/Contents/Info.plist"
+# chiavi in più di Info.plist chieste dai file delle funzioni private: righe "// plist: CHIAVE TIPO VALORE"
+for f in ${EXTRA[@]+"${EXTRA[@]}"}; do
+  { grep '^// plist: ' "$f" || true; } | while read -r _ _ k t v; do plutil -insert "$k" -"$t" "$v" "$APP/Contents/Info.plist"; done
+done
 for f in "$APP"/Contents/Frameworks/*.dylib; do codesign --force --sign - "$f"; done
 codesign --force --sign - "$APP"
 echo "Fatto: $APP  (versione $VERSIONE, build $BUILD)"
 
 # Pacchetto da dare ad altri: ./costruisci.sh --dmg
-if [ "${1:-}" = "--dmg" ]; then
+if [ $DMG = 1 ]; then
   D="$T/dmg"; mkdir -p "$D"
   cp -R "$APP" "$D/"
   ln -s /Applications "$D/Applications"
