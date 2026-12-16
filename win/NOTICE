@@ -1,0 +1,44 @@
+IM-LINK Win uses third-party software:
+
+FFmpeg 8.1.1 (libavcodec, libavformat, libavutil, libswresample) - https://ffmpeg.org
+  H.264 and H.265 (HEVC) decoding; H.264 encoding through Windows Media Foundation (h264_mf),
+  AMD AMF (h264_amf), NVIDIA NVENC (h264_nvenc), Intel Quick Sync (h264_qsv), OpenH264 (libopenh264)
+  or MPEG-4 as a fallback; MP4 writing; RTMP/RTMPS live streaming (FLV muxer, rtmp/rtmps protocols
+  with Windows TLS, Schannel), AAC audio encoding, music reading (MP3, AAC/M4A, WAV, FLAC, OGG) and
+  resampling (libswresample). License: LGPL 2.1 or later (text in FFmpeg-LGPL.txt).
+  Built by win/app/ffmpeg.sh from the official source ffmpeg-8.1.1.tar.xz, SHA-256
+  b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3, unmodified, with only the parts
+  listed above and no GPL parts (configure options in ffmpeg.sh). The four DLLs are separate files
+  and can be replaced. The FFmpeg source is attached to the release.
+
+Parts used to build the hardware encoders (prepared by win/app/dipendenze.sh; license texts in
+THIRD-PARTY-LICENSES.txt):
+  - AMD AMF headers 1.5.3 (MIT, Advanced Micro Devices) - https://github.com/GPUOpen-LibrariesAndSDKs/AMF
+    AMF-headers-v1.5.3.tar.gz, SHA-256 0f521ad98041f8001147cded4a660127f18b1c27a801a5cd691bda1fa48381be
+    Headers only: the AMD driver is used if present on the PC.
+  - nv-codec-headers 12.1.14.1 (MIT, NVIDIA) - https://github.com/FFmpeg/nv-codec-headers
+    nv-codec-headers-12.1.14.1.tar.gz, SHA-256 043e46265517855f13bcb98b3a225b2761b2a83983b1645fa1d05876f1c3a781
+    Headers only: the NVIDIA driver (530 or newer) is used if present on the PC.
+  - Intel libvpl 2.17.0 (MIT, Intel) - https://github.com/intel/libvpl
+    libvpl-2.17.0.tar.gz, SHA-256 4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec
+    Built into avcodec-62.dll (the "dispatcher" only); one line changed to build with mingw
+    (see dipendenze.sh). The Intel driver is used if present on the PC.
+  - OpenH264 2.7.0 (BSD 2-Clause, Cisco) - https://github.com/cisco/openh264
+    Only the headers codec/api/wels/*.h. Cisco's DLL is NOT included: "OpenH264 Video Codec
+    provided by Cisco Systems, Inc." If the user downloads openh264-2.7.0-win64.dll from
+    http://ciscobinary.openh264.org and puts it next to IM-LINK Win.exe, the app uses it as a
+    fallback encoder; Cisco's binary license covers the H.264 rights only if the DLL is
+    downloaded from Cisco.
+
+Spout2 2.007.018 (BSD 2-Clause, Lynn Jarvis) - https://github.com/leadedge/Spout2
+  Sources of SPOUTSDK/SpoutDirectX/SpoutDX and the needed parts of SPOUTSDK/SpoutGL, built
+  unmodified into IM-LINK Win.exe (win/terzi/scaricati/spout2-2.007.018). License in
+  THIRD-PARTY-LICENSES.txt. OBS needs the "Spout2 plugin for OBS" (Off World Live), installed separately.
+
+LLVM libc++ / compiler-rt (Apache 2.0 with LLVM exception) and mingw-w64 (ZPL 2.1 and other
+  permissive licenses) - from the llvm-mingw compiler, https://github.com/mstorsjo/llvm-mingw
+
+Wi-Fi protocol: documented in https://github.com/samuelsadok/dji_protocol ; bytes from our own capture.
+
+Stabilizer (app/stab.c) and .cube LUT reader (app/lut.c): code from IM-LINK Mac (same project),
+  copied unchanged except for a 16-bit type for Windows. IMFPV logo: app/logo.jpg.

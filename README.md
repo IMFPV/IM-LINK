@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="../../releases/download/mac-v0.13/IM-LINK-Mac-0.13.dmg"><img src="https://img.shields.io/badge/Download%20for%20Mac-v0.13-fed401?style=for-the-badge&logo=apple&logoColor=white&labelColor=111111" alt="Download for Mac"></a>
+  <a href="../../releases/download/win-v0.9/IM-LINK-Win-0.9.zip"><img src="https://img.shields.io/badge/Download%20for%20Windows-v0.9-fed401?style=for-the-badge&logo=windows&logoColor=white&labelColor=111111" alt="Download for Windows"></a>
 </p>
 
 <p align="center">
@@ -38,10 +39,10 @@
 | | Version | Download | Needs |
 |---|---|---|---|
 | 🍎 **IM-LINK Mac** | 0.13 | [**IM-LINK-Mac-0.13.dmg**](../../releases/download/mac-v0.13/IM-LINK-Mac-0.13.dmg) | macOS 14+, Apple Silicon (M1 or later) |
-| 🪟 IM-LINK Win | — | coming soon | Windows |
+| 🪟 **IM-LINK Win** | 0.9 | [**IM-LINK-Win-0.9.zip**](../../releases/download/win-v0.9/IM-LINK-Win-0.9.zip) | Windows 10/11, 64-bit |
 | 🐧 IM-LINK Linux | — | coming soon | Linux |
 
-All versions: [Releases](../../releases).
+All versions: [Releases](../../releases). Windows install and guide: [win/README.md](win/README.md).
 
 > **First public version.** This is the first public release of IM-LINK. If something doesn't work
 > on your setup, or you have ideas and requests, please open an [Issue](../../issues)

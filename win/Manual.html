@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IM-LINK Win — Manual</title>
+<style>
+  :root { --giallo: #fed401; --fondo: #141414; --carta: #1e1e1e; --testo: #e8e8e8; --tenue: #a0a0a0; --riga: #333; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--testo); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { border-bottom: 3px solid var(--giallo); padding-bottom: 16px; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: .5px; }
+  h1 span { color: var(--giallo); }
+  .sotto { color: var(--tenue); margin-top: 4px; }
+  h2 { color: var(--giallo); text-transform: uppercase; font-size: 17px; letter-spacing: 1px; margin: 40px 0 10px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  a { color: var(--giallo); }
+  code, kbd { font-family: Consolas, monospace; background: #2a2a2a; border-radius: 4px; padding: 1px 5px; font-size: 14px; }
+  kbd { border: 1px solid #444; border-bottom-width: 2px; }
+  .box { background: var(--carta); border-left: 4px solid var(--giallo); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .box.att { border-left-color: #ff5a4f; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--riga); }
+  th { color: var(--tenue); font-weight: 600; }
+  ol li, ul li { margin: 4px 0; }
+  nav ol { columns: 2; padding-left: 20px; }
+  footer { color: var(--tenue); font-size: 14px; margin-top: 48px; border-top: 1px solid var(--riga); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>IM-LINK <span>Win</span></h1>
+  <div class="sotto">Live video from DJI Goggles 3 on a Windows PC — by IMFPV · version 0.9</div>
+</header>
+
+<p>IM-LINK Win shows the live video of your DJI Goggles 3 on a Windows PC, over the goggles' Wi-Fi or a USB-C cable,
+with very low delay. It can record, save replays, send the video to OBS, to a second screen (TV/monitor) and
+live stream it to YouTube, Twitch, Facebook or your own server. The video from the goggles is not re-encoded for the
+screen: what you see is what the goggles send.</p>
+
+<nav>
+<ol>
+  <li><a href="#need">What you need</a></li>
+  <li><a href="#install">Install and first start</a></li>
+  <li><a href="#smartscreen">“Windows protected your PC”</a></li>
+  <li><a href="#wifi">Connect with Wi-Fi</a></li>
+  <li><a href="#cable">Connect with a USB-C cable</a></li>
+  <li><a href="#window">Window, keys and data bar</a></li>
+  <li><a href="#panel">The panel: Raw video and Output</a></li>
+  <li><a href="#rec">Recording and replay</a> (slow-mo)</li>
+  <li><a href="#live">Live streaming</a></li>
+  <li><a href="#obs">OBS</a></li>
+  <li><a href="#hdmi">HDMI / second screen</a></li>
+  <li><a href="#look">Stabilization, lens, color, logo</a></li>
+  <li><a href="#imtap">IM-TAP stream (advanced)</a></li>
+  <li><a href="#trouble">Troubleshooting</a></li>
+  <li><a href="#remove">Uninstall and privacy</a></li>
+</ol>
+</nav>
+
+<h2 id="need">1. What you need</h2>
+<ul>
+  <li>A PC with <b>Windows 10 or 11, 64-bit</b>, with Wi-Fi (for the Wi-Fi connection) or a USB-C / USB port.</li>
+  <li><b>DJI Goggles 3</b> with a DJI drone (tested with goggles firmware 01.00.16.00).</li>
+  <li>For the cable: a USB-C <b>data</b> cable (charge-only cables do not work).</li>
+  <li>Close <b>DJI Fly</b> on your phone: the goggles share the live view with one device at a time.</li>
+</ul>
+<p>No drivers to install: Windows already has what is needed. Nothing is changed on the goggles or the drone.</p>
+
+<h2 id="install">2. Install and first start</h2>
+<ol>
+  <li>Download <code>IM-LINK-Win-0.9.zip</code>.</li>
+  <li><b>Before unzipping</b> (recommended): right-click the zip › <b>Properties</b> › tick <b>Unblock</b> at the bottom › OK.
+      This avoids most of the Windows warnings below.</li>
+  <li>Right-click the zip › <b>Extract All…</b> and choose a folder, for example <code>Documents\IM-LINK Win</code>.
+      Keep all the files of the folder together: the program needs the DLL files next to it.</li>
+  <li>Open <b>IM-LINK Win.exe</b>. To find it quickly next time: right-click it › <i>Show more options</i> ›
+      <i>Pin to Start</i> or <i>Send to › Desktop (create shortcut)</i>.</li>
+</ol>
+<p>There is no installer: the folder <i>is</i> the program. To update, replace the folder with the new one;
+your settings are kept.</p>
+
+<h2 id="smartscreen">3. “Windows protected your PC”</h2>
+<p>The first time, Windows may show a blue window <b>“Windows protected your PC”</b> (Microsoft Defender SmartScreen).
+It appears because IM-LINK Win is not signed with a paid code-signing certificate and is not yet downloaded by many
+people, so Windows does not “know” it. It does not mean a virus was found.</p>
+<ol>
+  <li>Click <b>More info</b>.</li>
+  <li>Check that it says <i>App: IM-LINK Win.exe</i>, then click <b>Run anyway</b>.</li>
+</ol>
+<p>Windows remembers the choice for that file: next time it opens directly.</p>
+<div class="box att">
+  <b>Smart App Control</b> (some new Windows 11 PCs): it can block unsigned programs with no “Run anyway” button.
+  Try first the <b>Unblock</b> step of chapter 2 on the zip, then extract again. If it is still blocked, the only way is
+  <i>Windows Security › App &amp; browser control › Smart App Control › Off</i>. That switch protects the whole PC, and on
+  many PCs Windows does not let you turn it back on without resetting Windows: decide for yourself, and only if you
+  trust the source of the file.
+</div>
+<p>Get IM-LINK Win only from IMFPV. If the antivirus deletes the file, put the folder back from the zip and add it as
+an exception only if it comes from IMFPV.</p>
+
+<h2 id="wifi">4. Connect with Wi-Fi</h2>
+<ol>
+  <li>Turn on drone and goggles. On the goggles turn on <b>Share Liveview to Mobile Device via Wi-Fi</b>.</li>
+  <li>On the PC click the Wi-Fi icon (bottom right) and join the network <b>DJI-GOGGLES3-…</b>.
+      The password is shown on the goggles (or in DJI Fly).</li>
+  <li>That network has <b>no internet</b>: if Windows says so, stay connected anyway.</li>
+  <li>Open IM-LINK Win. The video starts by itself; the data bar shows <b>Wi-Fi</b>.</li>
+</ol>
+<p>The first time Windows Firewall may ask about IM-LINK Win: choose <b>Allow</b>, otherwise no video arrives.</p>
+<p>Tip: the goggles send about 10 Mbit/s on Wi-Fi. Keep the PC near the goggles and away from other busy Wi-Fi.</p>
+
+<h2 id="cable">5. Connect with a USB-C cable</h2>
+<p>The cable gives the lowest delay and no Wi-Fi drop-outs.</p>
+<ol>
+  <li>On the goggles: <b>Settings › About › OTG Wired Connection to Computer</b> = on. Keep <b>Share Liveview</b> on too.</li>
+  <li>Connect the goggles to the PC with the USB-C data cable.</li>
+  <li>Open IM-LINK Win. It finds the cable by itself (“USB cable found: setting it up”).</li>
+  <li><b>Only the first time</b> Windows asks for permission (“Do you want to allow this app to make changes…?”,
+      the program shown is <i>netsh</i>): choose <b>Yes</b>. It gives the PC the address 192.168.60.1 on the goggles'
+      cable connection, and is remembered.</li>
+  <li>The data bar shows <b>USB cable</b>. If both cable and Wi-Fi are connected, the cable is used.</li>
+</ol>
+<p>If you clicked <i>No</i> by mistake, press <kbd>C</kbd> in IM-LINK Win to be asked again.</p>
+<p>With the cable, the PC's Wi-Fi stays free: you can use it for the internet (needed for live streaming).</p>
+
+<h2 id="window">6. Window, keys and data bar</h2>
+<table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td><kbd>F</kbd> or double click</td><td>Full screen on / off (<kbd>Esc</kbd> leaves it). In full screen only the video is shown.</td></tr>
+  <tr><td><kbd>D</kbd></td><td>Show / hide the panel and the data bar</td></tr>
+  <tr><td><kbd>U</kbd></td><td>Window shows Raw video / Output</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Start / stop recording</td></tr>
+  <tr><td><kbd>S</kbd></td><td>Save the last 30 seconds (replay)</td></tr>
+  <tr><td><kbd>M</kbd></td><td>Slow-mo: the last 10 seconds again, slowed down (<kbd>M</kbd> again = back to live)</td></tr>
+  <tr><td><kbd>C</kbd></td><td>Ask again for the cable permission</td></tr>
+</table>
+<p>The data bar under the video:</p>
+<table>
+  <tr><th>Item</th><th>Meaning</th></tr>
+  <tr><td>Wi-Fi / USB cable</td><td>How the video arrives (green dot = video is arriving)</td></tr>
+  <tr><td>Bitrate</td><td>Video data from the goggles, Mbit/s</td></tr>
+  <tr><td>Frame rate</td><td>Pictures per second shown</td></tr>
+  <tr><td>Lost</td><td>Video data lost on the way (Wi-Fi interference); 0.00% is perfect</td></tr>
+  <tr><td>Live</td><td>Live stream: off, Connecting…, Reconnecting… or Mbit/s sent</td></tr>
+  <tr><td>Delay (PC)</td><td>Time the PC takes from receiving a picture to showing it</td></tr>
+  <tr><td>OBS</td><td>Spout to OBS: off, Spout on, or not available</td></tr>
+  <tr><td>Replay</td><td>Seconds ready to be saved with <kbd>S</kbd></td></tr>
+  <tr><td>Stabilizer</td><td>Off, or the time the stabilizer needs per picture</td></tr>
+</table>
+
+<h2 id="panel">7. The panel: Raw video and Output</h2>
+<p>The panel on the right has two ways of showing the video:</p>
+<ul>
+  <li><b>Raw video</b>: the goggles' picture as it is. <b>Fly with this</b>: it has the lowest delay.</li>
+  <li><b>Output</b>: the picture with your settings (stabilization, lens correction, zoom, format, color, LUT, logo).
+      The Output is what goes to recordings, replays, live streaming, OBS and the second screen — even when the window
+      shows Raw video.</li>
+</ul>
+<p>All settings are saved by themselves.</p>
+
+<h2 id="rec">8. Recording and replay</h2>
+<ul>
+  <li><b>Record</b> (or <kbd>R</kbd>) starts and stops a recording. <b>R records</b> chooses what: <i>Output (as set here)</i>,
+      <i>Original from goggles</i>, <i>Both (two files)</i>, or <i>Whole window (with panel)</i> (<code>finestra_…mp4</code>, 30 fps,
+      what you see in the window: handy for tutorials).</li>
+  <li><b>Keep the last 30 s</b>: IM-LINK keeps the last 30 seconds of Output in memory; <b>Save replay</b> (or <kbd>S</kbd>)
+      writes them to a file. Great for a crash or a nice line you did not record.</li>
+  <li>Files go to <b>Videos › IM-LINK Win</b>: <code>volo_…mp4</code> (Output), <code>originale_…mp4</code> (original),
+      <code>replay_…mp4</code>. H.264 MP4, 50 or 60 fps like the goggles, 20 Mbit/s (about 9 GB per hour).</li>
+  <li>The yellow message at the start says which encoder is used, for example “H.264, graphics card (Windows)”.
+      If it says <b>MPEG-4</b>, your PC has no H.264 encoder available: see <a href="#trouble">Troubleshooting</a>.</li>
+</ul>
+
+<h3>Slow-mo</h3>
+<p>These use the last 30 seconds kept in memory, so <b>Keep the last 30 s</b> must be on. The video from the goggles
+keeps arriving while you look back; recordings go on as usual.</p>
+<ul>
+  <li><b>Slow-mo</b> (<kbd>M</kbd>): the last 10 seconds again, slowed down (2× with 50–60 fps goggles). At the end, or with
+      <kbd>M</kbd>, the window goes back to live.</li>
+</ul>
+
+<h2 id="live">9. Live streaming</h2>
+<div class="box"><b>Live streaming needs internet.</b> On the goggles' Wi-Fi the PC has none: connect the goggles with the
+USB-C cable and use the PC's Wi-Fi, an Ethernet cable or your phone's hotspot for the internet.</div>
+<ol>
+  <li>In the panel, <b>Live streaming › Service</b>: YouTube, Twitch, Facebook or Custom (your own RTMP / RTMPS server).</li>
+  <li>Click <b>Stream key…</b> and paste the stream key from your live page (YouTube Studio › Go live › Stream;
+      Twitch › Creator dashboard › Settings › Stream; Facebook › Live video). For <i>Custom</i>, also type the server,
+      starting with <code>rtmp://</code> or <code>rtmps://</code>. Click <b>Save</b>.</li>
+  <li>Choose <b>Quality</b>: 3, 4.5, 6 or 9 Mbit/s. 6 Mbit/s is a good start; your internet upload must be clearly higher.</li>
+  <li>Optional: <b>Microphone</b> and <b>Music</b> (MP3, M4A, WAV, FLAC or OGG; it loops), each with its volume.
+      <i>Audio level</i> shows the sound going out; keep it out of the red.</li>
+  <li>Click <b>Go live</b> and confirm. The status shows Connecting…, then <b>● On air</b> with the time.
+      <b>End live</b> stops it.</li>
+</ol>
+<p>What IM-LINK does by itself while live:</p>
+<ul>
+  <li>If the internet slows down, it skips some pictures and lowers the quality, then slowly goes back up.</li>
+  <li>If the connection drops, it reconnects by itself (“Reconnecting…”).</li>
+  <li>If the drone or goggles stop sending, the stream stays on air with the last picture.</li>
+  <li>YouTube and Twitch need a few seconds before the picture appears on their page: that is normal.</li>
+</ul>
+<p>The stream key is kept only in <b>Windows Credential Manager</b> (never in a file). Treat it like a password:
+whoever has it can stream on your channel. <i>Stream key… › Remove key</i> deletes it.</p>
+<p>If the microphone stays silent, check <i>Settings › Privacy &amp; security › Microphone › Let desktop apps access your microphone</i>.</p>
+
+<h2 id="obs">10. OBS</h2>
+<p>IM-LINK Win sends the Output to OBS with Spout, under the name <b>“Goggles”</b> (panel › OBS, on by default).
+OBS needs the free Spout2 plugin, once:</p>
+<ol>
+  <li>Close OBS. Download <code>OBS_Spout2_Plugin_Install_v1.15.0.exe</code> from
+      <a href="https://github.com/Off-World-Live/obs-spout2-plugin/releases">github.com/Off-World-Live/obs-spout2-plugin/releases</a>
+      and run it.</li>
+  <li>In OBS: <b>Sources › + › Spout2 Capture</b> › choose <b>Goggles</b>.</li>
+</ol>
+<p>The data bar shows <i>OBS: Spout on</i> while it is sending. OBS gets the clean video without panel or data, with no
+screen capture and no extra delay.</p>
+
+<h2 id="hdmi">11. HDMI / second screen</h2>
+<p>Connect a TV, monitor or projector to the PC, then in the panel choose it under <b>HDMI / second screen › Screen</b>.
+It shows only the clean video, full screen, while IM-LINK stays on the PC screen. <b>Shows</b>: <i>Output</i> (with your
+settings) or <i>Raw video</i> (lowest delay — better for spectators who watch you fly live).</p>
+
+<h2 id="look">12. Stabilization, lens, color, logo</h2>
+<table>
+  <tr><th>Section</th><th>What it does</th></tr>
+  <tr><td>Stabilization</td><td><i>Instant</i>: no delay. <i>Smooth</i>: steadier, 0.1–0.2 s later. <i>Strength</i>: more = more crop, bigger shakes corrected.</td></tr>
+  <tr><td>Lens and framing</td><td><i>Correct the lens (fisheye)</i> straightens the lines; <i>Lens FOV</i> tunes it. <i>Zoom</i>. <i>Format</i>: 4:3, 16:9, 9:16 (vertical, for reels and shorts), 1:1. <i>Framing</i> moves the crop up/down.</td></tr>
+  <tr><td>Color</td><td>Brightness, contrast, saturation, <i>Reset color</i>. <i>LUT</i>: a <code>.cube</code> file for your color look, with <i>Amount</i>.</td></tr>
+  <tr><td>Logo</td><td>Show the IMFPV logo or your own image (a PNG with transparent background works best), corner and size.</td></tr>
+</table>
+
+<h2 id="imtap">13. IM-TAP stream (advanced)</h2>
+<p><b>IM-TAP</b> is a separate goggles modification that gives the drone's native video (H.264, up to 60 Mbit/s,
+USB-C cable). IM-LINK only reads it: Panel › <b>Video source › Video from</b> › <i>IM-TAP stream</i>.
+Without IM-TAP choose <i>DJI liveview</i> (the normal setting).</p>
+
+<h2 id="trouble">14. Troubleshooting</h2>
+<h3>“Goggles not connected” / “Waiting for video from the goggles…”</h3>
+<ul>
+  <li>Drone on, goggles linked to it, <b>Share Liveview</b> on, <b>DJI Fly closed</b> on the phone.</li>
+  <li>Wi-Fi: the PC must be on the DJI-GOGGLES3-… network. Cable: <b>OTG Wired Connection</b> on, and a data cable.</li>
+  <li>If Windows Firewall asked and you clicked Cancel: <i>Windows Security › Firewall › Allow an app through firewall</i> › IM-LINK Win › tick both boxes.</li>
+</ul>
+<h3>“The goggles answer but send no video”</h3>
+<p>Turn Share Liveview off and on again on the goggles, then reconnect the Wi-Fi (or the cable).</p>
+<h3>The cable is found but there is no video</h3>
+<p>Press <kbd>C</kbd> and choose <b>Yes</b> in the Windows permission window (only needed once).</p>
+<h3>The picture stutters on Wi-Fi</h3>
+<p>Look at <i>Lost</i>: above 0.5% the Wi-Fi is disturbed. Move closer, avoid busy places, or use the cable.</p>
+<h3>Recording says “MPEG-4”</h3>
+<p>No H.264 encoder is available on this PC (rare; often old or virtual PCs, or missing graphics drivers). First update the
+graphics card driver. Otherwise download the free OpenH264 by Cisco: get <code>openh264-2.7.0-win64.dll.bz2</code> from
+<a href="http://ciscobinary.openh264.org">ciscobinary.openh264.org</a>, unpack it with 7-Zip and put
+<code>openh264-2.7.0-win64.dll</code> next to <code>IM-LINK Win.exe</code>. Live streaming needs H.264: without it, it
+will not start.</p>
+<h3>OBS: “not available”</h3>
+<p>Update the graphics card driver. Spout does not work inside virtual machines.</p>
+<h3>Live stream “could not start”</h3>
+<p>The message says why. Check that the PC has internet (open a web page), that the stream key is the current one
+(paste it again with <i>Stream key…</i>) and, on YouTube, that live streaming is enabled on the channel
+(the first time YouTube can take up to 24 hours).</p>
+
+<h2 id="remove">15. Uninstall and privacy</h2>
+<ul>
+  <li>Delete the IM-LINK Win folder.</li>
+  <li>Settings: delete the folder <code>%APPDATA%\IM-LINK Win</code> (type it in the File Explorer address bar).</li>
+  <li>Stream keys: <i>Control Panel › Credential Manager › Windows Credentials</i>, remove the items
+      <code>IM-LINK Win live/…</code> (or use <i>Remove key</i> in the app before deleting it).</li>
+  <li>Cable address: the PC keeps 192.168.60.1 for the goggles' cable connection only; it does not affect other networks.</li>
+  <li>Recordings stay in <i>Videos › IM-LINK Win</i> until you delete them.</li>
+</ul>
+<p>IM-LINK Win has no account, no ads and no tracking. It connects only to the goggles and, while live, to the streaming
+server you chose.</p>
+
+<footer>
+  IM-LINK Win by IMFPV. It works only on the PC side: nothing is changed on the goggles or the drone.
+  DJI and DJI Goggles are trademarks of SZ DJI Technology Co., Ltd.; IM-LINK is not made or endorsed by DJI.
+  Third-party software and licenses: see <code>NOTICE.txt</code>, <code>THIRD-PARTY-LICENSES.txt</code> and <code>FFmpeg-LGPL.txt</code>.
+</footer>
+</main>
+</body>
+</html>
