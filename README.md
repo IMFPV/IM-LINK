@@ -52,13 +52,7 @@ All versions: [Releases](../../releases).
 
 ## Install
 
-<table>
-<tr>
-<th width="50%">🍎 Mac</th>
-<th width="50%">🪟 Windows</th>
-</tr>
-<tr>
-<td valign="top">
+### 🍎 Mac
 
 1. Open the `.dmg` and drag **IM-LINK Mac** onto **Applications**.
 2. The app is free and not notarized by Apple, so the first time macOS blocks it,
@@ -74,8 +68,7 @@ All versions: [Releases](../../releases).
 
 Manual (English + Italian): inside the `.dmg` and in [docs/manuale](docs/manuale/IM-LINK-Mac-Manuale.pdf).
 
-</td>
-<td valign="top">
+### 🪟 Windows
 
 1. Right-click the `.zip` › **Properties** › tick **Unblock** › OK. Then **Extract All…**.
    There is no installer: keep the files of the folder together.
@@ -86,10 +79,6 @@ Manual (English + Italian): inside the `.dmg` and in [docs/manuale](docs/manuale
    connection: click **Yes**.
 
 Manual: **Manual.html** inside the zip (opens in your browser). More in [win/README.md](win/README.md).
-
-</td>
-</tr>
-</table>
 
 > **Italiano.** Mac: trascina l'app in Applicazioni, poi nel Terminale incolla la riga sopra e premi Invio
 > (serve anche se il Mac dice che l'app è danneggiata). Windows: tasto destro sullo zip › Proprietà › Sblocca,
