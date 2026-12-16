@@ -9,7 +9,7 @@ This file covers IM-LINK Mac. IM-LINK Win has its own list in win/NOTICE,
 with the license texts in win/THIRD-PARTY-LICENSES.txt (FFmpeg, AMD AMF
 headers, NVIDIA nv-codec-headers, Intel libvpl, OpenH264 headers, Spout2,
 LLVM/mingw-w64 runtime). Both versions use the same FFmpeg 8.1.1 source,
-published in the Releases next to IM-LINK Mac 0.13.
+attached to both the IM-LINK Mac 0.13 and Win 0.9 releases.
 
 IM-LINK Mac
 -----------

@@ -163,7 +163,7 @@ IM-LINK code: [MIT](LICENSE). Third-party software and references, with their li
 [NOTICE](NOTICE) (Mac: [mac/NOTICE](mac/NOTICE), Windows: [win/NOTICE](win/NOTICE)).
 
 - [FFmpeg](https://ffmpeg.org) (LGPL 2.1+) for H.264/H.265 decoding, as separate, replaceable libraries.
-  Source: `ffmpeg-8.1.1.tar.xz` in the [Mac 0.13 release](../../releases/tag/mac-v0.13).
+  Source: `ffmpeg-8.1.1.tar.xz` in the [Mac 0.13](../../releases/tag/mac-v0.13) and [Win 0.9](../../releases/tag/win-v0.9) releases.
 - [Syphon Framework](https://github.com/Syphon/Syphon-Framework) (BSD) for OBS output on Mac.
 - [DJI Goggles Bridge](https://github.com/Evols/dji-goggles-bridge) by Baptiste Hutteau and contributors
   (CC BY 4.0), reference for the USB-C cable input.

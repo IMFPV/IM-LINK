@@ -9,9 +9,8 @@ FFmpeg 8.1.1 (libavcodec, libavformat, libavutil, libswresample) - https://ffmpe
   Built by win/app/ffmpeg.sh from the official source ffmpeg-8.1.1.tar.xz, SHA-256
   b6863adde98898f42602017462871b5f6333e65aec803fdd7a6308639c52edf3, unmodified, with only the parts
   listed above and no GPL parts (configure options in ffmpeg.sh). The four DLLs are separate files
-  and can be replaced. The exact FFmpeg source archive (ffmpeg-8.1.1.tar.xz + .asc) is published in
-  this repository's Releases, attached to the IM-LINK Mac 0.13 release
-  (https://github.com/IMFPV/IM-LINK/releases/tag/mac-v0.13); the same archive is used for Mac and Windows.
+  and can be replaced. The exact FFmpeg source archive (ffmpeg-8.1.1.tar.xz + .asc) is attached to the
+  IM-LINK Win 0.9 release (https://github.com/IMFPV/IM-LINK/releases/tag/win-v0.9), next to the zip.
 
 Parts used to build the hardware encoders (prepared by win/app/dipendenze.sh; license texts in
 THIRD-PARTY-LICENSES.txt):
