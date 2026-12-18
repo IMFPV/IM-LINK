@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/macOS-14%2B%20·%20Apple%20Silicon-111111?logo=apple&logoColor=white" alt="macOS 14+, Apple Silicon">
   <img src="https://img.shields.io/badge/Windows-10%20·%2011%20(64--bit)-111111?logo=windows&logoColor=white" alt="Windows 10/11 64-bit">
   <img src="https://img.shields.io/badge/price-free-fed401?labelColor=111111" alt="Free">
+  <a href="https://buymeacoffee.com/imfpv"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-fed401?logo=buymeacoffee&logoColor=white&labelColor=111111" alt="Buy me a coffee"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-fed401?labelColor=111111" alt="MIT license"></a>
   <a href="https://www.instagram.com/_ivanmole_/"><img src="https://img.shields.io/badge/by-IMFPV-fed401?logo=instagram&logoColor=white&labelColor=111111" alt="by IMFPV"></a>
 </p>
@@ -125,8 +126,9 @@ Same features on Mac and Windows.
 
 - **Stock DJI Goggles 3**: the DJI "Share Liveview" stream, about **10 Mbit/s**. Works as it is,
   nothing to install on the goggles. Choose **DJI liveview** as video source.
-- **IM-TAP** (coming soon, a separate goggles modification, not part of IM-LINK): the drone's native H.264,
-  1440×1080 at 50/60 fps, up to **60 Mbit/s**, no OSD, **over the USB-C cable only**.
+- **IM-TAP** (coming soon, a separate goggles modification, not part of IM-LINK): the drone's native video,
+  **H.264 or H.265** depending on the O4 video mode (4K 60 → H.264, 1080p 100 → H.265), 1440×1080,
+  up to **100 fps** and over **60 Mbit/s**, no OSD, **over the USB-C cable only**. IM-LINK recognizes the codec by itself.
   IM-LINK only reads that stream, and can record the **original file bit-exact**, without re-encoding.
   IM-TAP video is fisheye: **Correct the lens** in the panel straightens it. The DJI liveview is already
   straight, so leave that off with stock goggles.
@@ -156,6 +158,11 @@ DJI firmware updates can change how the goggles share video.
 
 No account, no ads, no tracking. The app talks only to the goggles and, while live, to the
 streaming service you chose.
+
+## Support
+
+IM-LINK is free. I build it in my spare time, between flights and test benches.
+If it helps your flying, you can [buy me a coffee ☕](https://buymeacoffee.com/imfpv): it helps me keep it going and add new features.
 
 ## License and credits
 
