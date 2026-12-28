@@ -43,6 +43,8 @@
 
 All versions: [Releases](../../releases).
 
+> ⭐ **Want the drone's native feed on Goggles 3 · N3 · Integra, plus the creator tools?** That's **[IM-LINK Pro ↗](https://molex6.gumroad.com/l/galqlz)** — Mac + Windows. The downloads above are the free Lite app.
+
 > **New in 0.14** — a fresh look and sharing to phones:
 > a **redesigned side panel**, **share the live video to phones with a QR code**, and the
 > **Control Room** view with a replay strip (10/20/30/60 s, save clip). In 0.14.1, Replay is an on-air rewind. See [all changes](../../releases/tag/mac-v0.14.1).
